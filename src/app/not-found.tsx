@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound() { return <main className="grid min-h-screen place-items-center bg-slate-50 p-6"><div className="text-center"><p className="text-sm font-bold uppercase tracking-widest text-blue-600">404</p><h1 className="mt-3 text-2xl font-bold text-slate-900">Page not found</h1><Link className="mt-5 inline-block text-blue-700 underline" href="/">Return to Saathi</Link></div></main>; }
