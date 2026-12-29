@@ -1,13 +1,13 @@
-# Local demo implementation
+# Local workspace implementation
 
 ## Included
-- Next.js App Router, TypeScript, Tailwind, Radix-based dialogs and Lucide icons.
-- localStorage data store with fictional demo records, vendors, loans, instalment schedules, payments, accounts, and a lightweight local audit trail.
-- Demo role selection for admin and vendor; the selected session and credentials are stored in browser storage.
-- Vendor CRUD, flat/reducing loan calculations, daily/weekly/monthly schedules, paise-safe partial payments, receipts, dashboard totals, notifications and CSV export.
-- Reset-to-sample-data control and tests for calculations and local-storage workflows.
+- Next.js App Router, TypeScript, Tailwind, Radix dialog primitives, and Lucide icons.
+- Server API routes use in-memory account/password and session maps.
+- Business records persist as JSON in `data/saathi.json`.
+- Admin and vendor access, vendor management, admin-assigned and vendor-owned loan creation with schedule preview, partial payments, receipts, reports, notifications, and CSV export.
+- Paise-safe financial calculations and tests for interest, schedule rounding, month-end dates, overpayment rejection, and JSON-backed workflows.
 
-## Explicit limitations
-- No server API, database, encryption, real authentication, access control, backup, or cross-device synchronization is present.
-- localStorage and its plain-text dummy passwords can be inspected or modified by the browser user and may be exposed by an XSS vulnerability. Role-based screens are for demo navigation only; they are not authorization.
-- Do not store real personal/business/payment data or use the app to administer actual lending. A production version needs a properly secured backend, database, actual authentication, audit controls, backups, and legal/compliance review through an appropriately authorized lending structure.
+## Limitations
+- In-memory accounts/sessions reset when the server restarts. Credentials are not hashed and this is not production-grade authentication.
+- The JSON store is intended for one local Node process; it does not provide database transactions, cross-process locking, encryption, or multi-instance synchronization.
+- Do not expose this local application publicly or store real customer/financial data. Real lending requires secured production infrastructure and an appropriately authorized lending structure.

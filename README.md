@@ -1,35 +1,44 @@
-# Saathi — Browser-only Microloan Demo
+# Saathi — Local Loan & Repayment Tracker
 
-A mobile-first microloan and repayment tracker demo for Indian vendors. There is **no server database or backend API**. Vendors, loans, schedules, payments, demo accounts, and the signed-in user are stored in the current browser's `localStorage`.
+A local workspace for managing small vendor loans and repayments. It includes vendor profiles, loan creation and schedules, collections, receipts, reports, and separate administrator/vendor views.
 
-## Run locally
+## Start the app
 
-Requires Node.js 20.9+ and npm. Install and start the app:
+Requires Node.js 20.9+ and npm:
 
 ```sh
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`. No `.env` file, database service, seed command, or secrets are required. Fictional sample vendors and loans are created automatically on first use.
+Open `http://localhost:3000`. No external database or `.env` setup is needed. The server automatically creates `data/saathi.json` on first API use and writes vendor, loan, schedule, payment, and audit records there.
 
-## Demo sign-in
+## Initial account credentials
 
-- Admin: mobile `9000000000`, password `admin123`
-- Vendor: mobile `9890000001`, password `vendor123`
-- Second vendor: mobile `9890000002`, password `vendor123`
+| Account | Login ID | Password |
+| --- | --- | --- |
+| Administrator | `admin` | `Saathi@2026` |
+| Lakshmi Devi | `lakshmi` | `Lakshmi@2026` |
+| Ramesh Kumar | `ramesh` | `Ramesh@2026` |
 
-New vendors receive a generated demo password in the confirmation message. The password-change screen modifies the locally stored demo credentials.
+The login IDs and passwords are held in **server memory**, not in the JSON file. Newly registered vendors receive a generated login ID (their mobile number) and initial password in the confirmation message. Accounts and password changes created during a server run are temporary; restarting the server clears in-memory sessions and new account passwords. Existing vendor logins are re-created from vendor records at startup; newly created vendors use their mobile number and `Vendor@2026` after a restart.
 
-## Storage and security warning
+## Storage and security
 
-This is a prototype only. Demo authentication is a local account lookup, not real authentication. Passwords and financial records are stored as readable browser-local data; localStorage is not encrypted, is editable by the user, is not protected from XSS, and does not sync across devices. Clearing site data deletes the workspace. **Do not use real personal, vendor, or financial data and do not use this build for lending operations.** Use an appropriately authorized lending structure and a production backend before any real-world use.
+- Business records are stored in the local JSON file `data/saathi.json`; back up that file to preserve records.
+- Login accounts and active sessions are kept in process memory. This is a single-server local setup; it is not suitable for multi-user or multi-server hosting.
+- This is basic local authentication, not production-grade security. Do not expose it to the public internet or use it with real customer/financial data. Before real lending operations, use a secured backend and an appropriately authorized lending structure.
+- Passwords are plain text in server memory. Protect the development machine and do not commit personal information from the JSON file.
 
-The Settings screen includes an explicit warning and a reset-to-sample-data action. Reports export directly from the browser as CSV. All money calculations use integer paise; schedules and repayment allocation use the shared financial utility.
+## Adding loans
 
-## Validation
+Administrators can open **Loans → Create loan** and select an active vendor. Vendors can open **My loans → Add loan**; that form is bound to their own vendor profile and the API rejects attempts to create a loan for another vendor. Enter the principal, interest method/rate, frequency, dates, and number of instalments. The form previews the calculated repayment total and schedule before saving the loan and instalments to the JSON file.
 
-- `npm test` runs finance and local-storage workflow tests.
-- `npm run lint`, `npx tsc --noEmit`, and `npm run build` validate the application.
+## Tests and checks
 
-See [ROADMAP.md](ROADMAP.md) for feature scope and limitations.
+- `npm test` runs finance and local data tests.
+- `npm run lint`
+- `npx tsc --noEmit`
+- `npm run build`
+
+See [ROADMAP.md](ROADMAP.md) for scope and limitations.
